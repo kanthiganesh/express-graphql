@@ -1,0 +1,44 @@
+type Query{
+    jobs(limit: Int, offset: Int):JobList!
+    job(id: ID!): Job
+    company(id:ID!): Company
+}
+
+type JobList {
+    totalCount: Int!
+    items: [Job!]!
+}
+
+type Mutation {
+    createJob(input:CreateJobInput!):Job
+
+    deleteJob(id:ID):Job
+
+    updateJob(input:UpdateJobInput):Job
+}
+type Job{
+    id: ID
+    title: String
+    description:String
+    """the __date__ When the job was published, in ISO 801 format ex: `2026-11-12`"""
+    date:String
+    company: Company
+}
+
+type Company {
+    id: ID,
+    name: String,
+    description: String
+    jobs:[Job]
+}
+
+input CreateJobInput{
+    title:String!
+    description:String
+}
+
+input UpdateJobInput{
+    id:ID!
+    title:String
+    description:String
+}
